@@ -292,5 +292,5 @@ Este proyecto fue creado con fines educativos y de demostración.
 ---
 
 <p align="center">
-  <em>Hecho con ❤️ para aprender desarrollo web fullstack</em>
+  <em>Hecho para aprender desarrollo web fullstack</em>
 </p>
