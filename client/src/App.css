@@ -1,0 +1,222 @@
+/* 
+  ==========================================
+  ESTILOS PRINCIPALES (App.css)
+  ==========================================
+  Aquí definimos cómo se ve nuestra aplicación.
+  Usamos CSS moderno con variables y efectos visuales.
+*/
+
+:root {
+  /* Variables globales para tipografía y colores base */
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* Esquema de colores para modo oscuro/claro */
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  /* Texto blanco ligeramente transparente */
+  background-color: #242424;
+  /* Fondo oscuro por defecto */
+
+  /* Optimizaciones de renderizado de texto */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Estilos del cuerpo de la página (El contenedor principal) */
+body {
+  margin: 0;
+  display: flex;
+  /* Usamos Flexbox para centrar todo */
+  place-items: center;
+  /* Centra vertical y horizontalmente */
+  min-width: 320px;
+  min-height: 100vh;
+  /* Ocupa al menos el 100% de la altura de la pantalla */
+  /* Fondo degradado suave (azul oscuro a gris azulado) */
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* El elemento raíz de React */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* TARJETA PRINCIPAL (Efecto de cristal - Glassmorphism) */
+.card {
+  background: rgba(30, 41, 59, 0.7);
+  /* Fondo semi-transparente */
+  backdrop-filter: blur(10px);
+  /* ¡El truco! Desenfoca lo que hay detrás */
+  padding: 3rem;
+  border-radius: 1rem;
+  /* Bordes redondeados */
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  /* Sombra suave */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Borde sutil */
+  max-width: 500px;
+  margin: 0 auto;
+  /* Centrado horizontal */
+}
+
+/* TÍTULO PRINCIPAL CON DEGRADADO */
+h1 {
+  font-size: 2.5em;
+  line-height: 1.1;
+  /* Texto con degradado de color (azul a violeta) */
+  background: linear-gradient(to right, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  /* Recorta el fondo al texto */
+  background-clip: text;
+  color: transparent;
+  /* Hace el texto transparente para ver el fondo */
+  margin-bottom: 2rem;
+}
+
+/* CONTENEDOR DEL INPUT */
+.input-group {
+  position: relative;
+  /* Para poder posicionar el botón de "ojo" dentro */
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+}
+
+/* CAMPO DE TEXTO */
+input {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  /* Fondo oscuro transparente */
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.5rem;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  /* Animación suave al cambiar estados */
+}
+
+/* Cuando haces clic en el input */
+input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  /* Borde azul brillante */
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.5);
+  /* Resplandor exterior */
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+/* BOTÓN DE MOSTRAR/OCULTAR (Ojo) */
+.toggle-btn {
+  background: transparent;
+  border: none;
+  position: absolute;
+  /* Lo sacamos del flujo normal */
+  right: 10px;
+  /* Lo pegamos a la derecha */
+  color: #aaa;
+  font-size: 1.2rem;
+  padding: 5px;
+}
+
+/* BOTÓN DE VALIDAR (Principal) */
+.validate-btn {
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  /* Degradado llamativo */
+  color: white;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* Efecto Hover (cuando pasas el mouse) */
+.validate-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  /* Se levanta un poquito */
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.5);
+  /* Sombra azul */
+}
+
+/* Estado Deshabilitado */
+.validate-btn:disabled {
+  opacity: 0.7;
+  /* Se ve más apagado */
+  cursor: not-allowed;
+}
+
+/* CAJA DE RESULTADOS */
+.result {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  animation: fadeIn 0.5s ease-out;
+  /* Animación de entrada */
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Variación: Éxito (Verde) */
+.result.success {
+  background: rgba(22, 163, 74, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.5);
+  color: #4ade80;
+}
+
+/* Variación: Error (Rojo) */
+.result.error {
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #f87171;
+}
+
+/* Definición de la animación de entrada */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ANIMACIÓN DE CARGA (Spinner) */
+.loader {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, .3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  /* Solo pintamos la parte de arriba */
+  animation: spin 1s ease-in-out infinite;
+  /* Gira infinitamente */
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Definición del giro */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

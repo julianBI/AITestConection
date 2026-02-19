@@ -1,0 +1,16 @@
+/* 
+  ==========================================
+  ESTILOS GLOBALES (index.css)
+  ==========================================
+  Este archivo se carga al principio de todo.
+  Lo usamos para "resetear" estilos y asegurarnos de que
+  todo se vea igual en todos los navegadores.
+*/
+
+/* Reseteo básico: quitamos márgenes y rellenos extraños por defecto */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Manejo inteligente del tamaño de las cajas */
+}
